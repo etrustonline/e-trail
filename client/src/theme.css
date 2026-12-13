@@ -1,0 +1,146 @@
+@import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@500;600;700;800&family=Playfair+Display:wght@500;600;700;800;900&family=Poppins:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+@import "tailwindcss-safe-area";
+
+@theme {
+  --text-xs: 12px;
+  --text-xs--line-height: 16px;
+  --text-sm: 14px;
+  --text-sm--line-height: 20px;
+  --text-base: 16px;
+  --text-base--line-height: 24px;
+  --text-lg: 18px;
+  --text-lg--line-height: 28px;
+  --text-xl: 20px;
+  --text-xl--line-height: 28px;
+  --text-2xl: 24px;
+  --text-2xl--line-height: 32px;
+  --text-3xl: 30px;
+  --text-3xl--line-height: 36px;
+  --text-4xl: 36px;
+  --text-4xl--line-height: 40px;
+  --text-5xl: 48px;
+  --text-5xl--line-height: 52px;
+  --font-sans: "Hind Siliguri", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Playfair Display", "Noto Serif Bengali", Georgia, "Times New Roman", serif;
+}
+
+:root, [data-theme="light"] {
+  color-scheme: light;
+  --bg: #eef2f8;
+  --surface: #ffffff;
+  --surface-alt: #e3ebf7;
+  --text: #16233a;
+  --dim: #5b6b84;
+  --border: #d7e0ee;
+  --accent: #0d43b0;
+  --on-accent: #ffffff;
+  --brand-blue: #0d43b0;
+  --brand-green: #2bcf8f;
+  --brand-green-dark: #0d7a52;
+  --ink: #0b1220;
+  --gold: #b8860b;
+  --danger: #c0392b;
+  --radius: 16px;
+  --space-surface: var(--surface);
+  --space-surface-alt: var(--surface-alt);
+  --space-muted: var(--dim);
+  --space-border: var(--border);
+  --space-accent: var(--accent);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0b1220;
+  --surface: #141f33;
+  --surface-alt: #1b2a45;
+  --text: #eef3fb;
+  --dim: #9db0cc;
+  --border: #26395c;
+  --accent: #2bcf8f;
+  --on-accent: #06281a;
+  --brand-green-dark: #2bcf8f;
+  --gold: #e3b959;
+  --danger: #ff8a7a;
+}
+
+/* Eye Protection: warm cream/sepia, reduced blue light, softer contrast. */
+[data-theme="eye"] {
+  color-scheme: light;
+  --bg: #f1e5cb;
+  --surface: #fbf4e2;
+  --surface-alt: #ecdfc2;
+  --text: #3d2f1e;
+  --dim: #7d684a;
+  --border: #dcc9a0;
+  --accent: #8a5a1e;
+  --on-accent: #fff8ea;
+  --brand-blue: #4a5d7e;
+  --brand-green: #7fb069;
+  --brand-green-dark: #4c7a3f;
+  --ink: #2e2417;
+  --gold: #9a6b14;
+  --danger: #a83c2a;
+}
+
+body {
+  font-family: var(--font-sans);
+}
+
+/* Newspaper typography: Bangla headlines in Noto Serif Bengali (broadsheet
+   serif) with Hind Siliguri body; English UI and headlines in Poppins. */
+h1, h2, h3, .font-headline {
+  font-family: var(--font-display);
+  letter-spacing: 0.01em;
+}
+
+html[lang="en"] body {
+  font-family: "Poppins", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+html[lang="en"] h1, html[lang="en"] h2, html[lang="en"] h3, html[lang="en"] .font-headline {
+  font-family: "Poppins", system-ui, sans-serif;
+  letter-spacing: -0.01em;
+}
+
+.masthead-rule {
+  border-bottom: 4px double var(--text);
+}
+
+.headline-rule {
+  border-bottom: 2px solid var(--text);
+}
+
+@layer base {
+  button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) {
+    min-height: 2.5rem;
+  }
+}
+
+@keyframes tryon-shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(200%); }
+}
+
+@keyframes tryon-pulse-soft {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.55; }
+}
+
+.tryon-shimmer-bar {
+  animation: tryon-shimmer 1.6s ease-in-out infinite;
+}
+
+.tryon-pulse-soft {
+  animation: tryon-pulse-soft 1.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tryon-shimmer-bar, .tryon-pulse-soft {
+    animation: none;
+  }
+}
+html[lang="bn"] { --font-display: "Noto Serif Bengali", Georgia, serif; }
+html[lang="en"] { --font-sans: "Poppins", system-ui, sans-serif; --font-display: "Poppins", system-ui, sans-serif; }
+body { background: var(--bg); color: var(--text); }
+button,input,select { font-family: inherit; }
